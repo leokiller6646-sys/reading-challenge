@@ -1,0 +1,34 @@
+Play Console 인증 후 진행할 항목
+================================
+
+[ ] 인앱 상품 생성
+    - ID: gwongwon_remove_ads_lifetime
+    - 가격: ₩3,900 (관리형 상품, 1회 구매)
+
+[ ] RevenueCat 대시보드
+    - Android 앱 연결 (패키지: app.gwongwon.mobile)
+    - Entitlement: remove_ads
+    - Offering에 lifetime 상품 연결
+    - API 키 → .env 의 EXPO_PUBLIC_REVENUECAT_ANDROID_API_KEY
+
+[ ] Google Play OAuth (출시 빌드용)
+    - EAS Android keystore SHA-1/256 → Firebase + Google Cloud OAuth
+    - 명령: npx eas-cli credentials -p android
+
+[ ] Firebase 배포 (개인정보처리방침 URL)
+    - firebase login
+    - firebase use gwungwun
+    - npm run firebase:deploy
+    - URL: https://gwungwun.web.app/privacy-policy.html
+
+[ ] Firestore 보안 규칙 배포
+    - npm run firebase:deploy (firestore.rules 포함)
+
+[ ] 스토어 등록정보 (store/android/ko-KR/ 텍스트 복사)
+    - 스크린샷, 기능 그래픽(1024x500), 아이콘(512x512)
+
+[ ] Data safety / 광고 선언
+    - AdMob, Firebase Auth, Firestore, 결제(RevenueCat) 명시
+
+[ ] 프로덕션 AAB 업로드
+    - npm run build:production
